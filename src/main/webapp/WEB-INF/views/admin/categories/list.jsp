@@ -1,17 +1,22 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Quản lý Danh mục</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-4">
-        <h2>QUẢN LÝ DANH MỤC</h2>
+<%@ include file="../common/header.jsp" %>
+<%@ include file="../common/sidebar.jsp" %>
 
-        <form action="/admin/categories" method="get" class="row g-3 mt-2 mb-4">
+<h1 class="mt-4">Quản lý Danh mục</h1>
+
+<c:if test="${not empty message}">
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+</c:if>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-search"></i> Tìm kiếm
+    </div>
+    <div class="card-body">
+        <form action="/admin/categories" method="get" class="row g-3">
             <div class="col-auto">
                 <input type="text" class="form-control" name="name" placeholder="Nhập tên danh mục...">
             </div>
@@ -19,31 +24,38 @@
                 <button type="submit" class="btn btn-primary">Tìm kiếm</button>
             </div>
         </form>
+    </div>
+</div>
 
-        <a href="/admin/categories/add" class="btn btn-success mb-3">Thêm Mới Danh mục</a>
-
+<div class="card mt-4">
+    <div class="card-header">
+        <i class="fas fa-list"></i> Danh sách
+        <a href="/admin/categories/add" class="btn btn-success btn-sm float-end"><i class="fas fa-plus"></i> Thêm Mới</a>
+    </div>
+    <div class="card-body">
         <table class="table table-bordered table-striped">
             <thead class="table-dark">
-                <tr>
-                    <th>ID</th>
-                    <th>Tên Danh mục</th>
-                    <th>Hành động</th>
-                </tr>
+            <tr>
+                <th>ID</th>
+                <th>Tên Danh mục</th>
+                <th>Hành động</th>
+            </tr>
             </thead>
             <tbody>
-                <c:forEach var="category" items="${categories}">
-                    <tr>
-                        <td>${category.id}</td>
-                        <td>${category.categoryName}</td>
-                        <td>
-                            <a href="/admin/categories/edit/${category.id}" class="btn btn-warning btn-sm">Sửa</a>
-                            <a href="/admin/categories/delete/${category.id}" class="btn btn-danger btn-sm" 
-                               onclick="return confirm('Bạn có chắc chắn muốn xóa không?');">Xóa</a>
-                        </td>
-                    </tr>
-                </c:forEach>
+            <c:forEach var="category" items="${categories}">
+                <tr>
+                    <td>${category.id}</td>
+                    <td>${category.categoryName}</td>
+                    <td>
+                        <a href="/admin/categories/edit/${category.id}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Sửa</a>
+                        <a href="/admin/categories/delete/${category.id}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa không?');"><i class="fas fa-trash"></i> Xóa</a>
+                    </td>
+                </tr>
+            </c:forEach>
             </tbody>
         </table>
     </div>
-</body>
-</html>
+</div>
+
+<%@ include file="../common/footer.jsp" %>
