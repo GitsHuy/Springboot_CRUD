@@ -58,3 +58,12 @@ Hệ thống sẽ yêu cầu xác nhận. Nhấn "Đồng ý" để xóa vĩnh v
 3. Database: Microsoft SQL Server
 4. Server: Apache Tomcat (Embedded)
 
+## 5. Ảnh minh họa : 
+<img width="1919" height="803" alt="image" src="https://github.com/user-attachments/assets/bc841b53-586f-453f-9b24-f9be3fef8461" />
+<img width="1919" height="646" alt="image" src="https://github.com/user-attachments/assets/23d66621-b48e-4f16-8497-be937d35d881" />
+<img width="1914" height="924" alt="image" src="https://github.com/user-attachments/assets/b4f733b5-da02-42e4-8423-91b7ef344beb" />
+<img width="1919" height="503" alt="image" src="https://github.com/user-attachments/assets/8d90a9ba-aff1-400f-b52a-5984d5e16301" />
+<img width="1919" height="931" alt="image" src="https://github.com/user-attachments/assets/dc3c7cab-2e70-4b86-9651-436166094385" />
+
+
+
